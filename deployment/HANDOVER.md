@@ -39,3 +39,6 @@ https://render.com/docs/free
 https://www.koyeb.com/docs
 https://docs.nestjs.com/recipes/serve-static
 https://github.com/axeljaeger/angular-i18n-tools
+
+## Build tooling constraint
+Preserve plain pnpm workspaces and native ESM-compatible NestJS/TypeScript compilation. Do not introduce Nx or webpack for deployment. Provider-specific bundling (such as Wrangler's esbuild pipeline) is acceptable if needed and does not alter ordinary local execution.
