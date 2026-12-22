@@ -19,13 +19,12 @@ Add `messages.<locale>.json`, a loader entry in `src/locale-loader.ts`, the Angu
 
 ## Use of angular-i18n-tools
 
-- `@angular-i18n-tools/ng-generator` 0.0.8 created the locale loader, the catalogs and the extraction target.
+- `@angular-i18n-tools/ng-generator` 0.0.9 creates the locale loader, the catalogs and the extraction target. To repeat the setup, run this in `apps/frontend`: `npx @angular-i18n-tools/ng-generator@0.0.9 --project=frontend --source-locale=en --locales=de`. Existing translations are kept.
 - `@angular-i18n-tools/core` 0.0.3 checks for missing and orphaned translations.
 - The GitHub Action `axeljaeger/angular-i18n-tools@v1` does the same on pull requests and marks the affected lines.
 - The [VS Code extension](https://marketplace.visualstudio.com/items?itemName=axeljaeger.angular-i18n-tools-vscode) is recommended for editing.
 
 Findings from December 2026, for the upstream project:
 
-- The generator fails to start with `@angular-devkit/schematics` 22.3.2, which its version range allows. That version no longer exports `tools/index.js`. The generator ran here with both devkit packages pinned to 22.2.5.
 - The published CLI 0.0.3 does not know `--duplicate-ids`, although the action has the matching input. Duplicates are therefore only an error in CI.
 - Neither checks whether placeholders match between catalogs, or whether the source catalog is up to date. `apps/frontend/scripts/check-catalogs.mjs` covers both.
