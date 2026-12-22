@@ -12,3 +12,6 @@ Read docs/implementation-handover.md before implementing. Read deployment/HANDOV
 - Implement and test actual behavior, not mock traces. Run builds, tests and browser checks where available.
 - Keep deployment optional and separate. Do not provision paid resources.
 - Report versions, commands, results, deviations and unverified assumptions.
+
+## Workspace and build tooling
+Use plain pnpm workspaces, not Nx. Avoid webpack entirely. Use Angular CLI's modern application builder and native NestJS/TypeScript compilation with ESM-compatible backend and shared contracts. Verify decorator metadata and compiled Node execution.
