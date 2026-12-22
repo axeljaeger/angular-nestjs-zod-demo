@@ -1,0 +1,28 @@
+<div class="compare">
+  <app-code-block [caption]="beforeCaption" [code]="before" />
+  <app-code-block [caption]="afterCaption" [code]="after" />
+</div>
+
+<div class="compare">
+  <div>
+    <h3 i18n="@@migration.gains.title">What you gain</h3>
+    <ul>
+      <li i18n="@@migration.gains.single">A limit is changed once and applies in browser, server and messages.</li>
+      <li i18n="@@migration.gains.types">Types are inferred, so they cannot drift from the rules.</li>
+      <li i18n="@@migration.gains.crossField">Rules across several fields run on both sides.</li>
+      <li i18n="@@migration.gains.errors">Every endpoint reports errors in the same shape, ready for translation.</li>
+    </ul>
+  </div>
+  <div>
+    <h3 i18n="@@migration.costs.title">What it costs</h3>
+    <ul>
+      <li i18n="@@migration.costs.bundle">Zod becomes part of the browser bundle.</li>
+      <li i18n="@@migration.costs.deploy">Frontend and backend share a contract, so stricter rules need a planned rollout.</li>
+      <li i18n="@@migration.costs.openapi">OpenAPI documents derived from DTO decorators need a new source.</li>
+      <li i18n="@@migration.costs.serverOnly">Rules that need the database stay on the server.</li>
+    </ul>
+  </div>
+</div>
+
+<h3 i18n="@@migration.path.title">One endpoint at a time</h3>
+<p i18n="@@migration.path.text">Start with the pipe on a single NestJS route and keep the public error format. Move the matching Angular form later. The two steps do not depend on each other, and class-validator can stay in place for all other routes.</p>

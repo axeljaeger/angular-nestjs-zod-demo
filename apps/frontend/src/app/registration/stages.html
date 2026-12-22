@@ -1,0 +1,33 @@
+<ol class="stages">
+  <li [attr.data-status]="demo.syncStatus()" data-testid="stage-sync">
+    <h3 i18n="@@stage.sync.title">Browser, immediately</h3>
+    <p i18n="@@stage.sync.text">Angular Signal Forms runs the shared schema on every edit. No request.</p>
+    <p class="status">{{ label(demo.syncStatus()) }}</p>
+    <label class="switch">
+      <input type="checkbox" role="switch" [checked]="demo.syncEnabled()" (change)="demo.syncEnabled.set($any($event.target).checked)" />
+      <span i18n="@@stage.sync.toggle">Run stage 1</span>
+    </label>
+  </li>
+  <li [attr.data-status]="demo.asyncStatus()" data-testid="stage-async">
+    <h3 i18n="@@stage.async.title">Server, while typing</h3>
+    <p i18n="@@stage.async.text">validateHttp asks NestJS whether the email address is free.</p>
+    <p class="status">{{ label(demo.asyncStatus()) }}</p>
+    <label class="switch">
+      <input type="checkbox" role="switch" [checked]="demo.asyncEnabled()" (change)="demo.asyncEnabled.set($any($event.target).checked)" />
+      <span i18n="@@stage.async.toggle">Run stage 2</span>
+    </label>
+  </li>
+  <li [attr.data-status]="demo.submitStatus()" data-testid="stage-submit">
+    <h3 i18n="@@stage.submit.title">Server, on submit</h3>
+    <p i18n="@@stage.submit.text">NestJS parses the whole request with the same schema and repeats the email rule.</p>
+    <p class="status">{{ label(demo.submitStatus()) }}</p>
+    <label class="switch">
+      <input type="checkbox" role="switch" checked disabled />
+      <span i18n="@@stage.submit.toggle">Always runs</span>
+    </label>
+  </li>
+</ol>
+<p class="bypass">
+  <button type="button" [disabled]="bypassed()" (click)="demo.bypassBoth()" i18n="@@stage.bypassBoth">Turn off stages 1 and 2</button>
+  <span i18n="@@stage.bypassHint">The form then sends whatever it contains. The backend has no such switch.</span>
+</p>

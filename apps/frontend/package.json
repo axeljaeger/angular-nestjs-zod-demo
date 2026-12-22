@@ -1,0 +1,37 @@
+{
+  "name": "@showcase/frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ng": "ng",
+    "excerpts": "node scripts/generate-excerpts.mjs",
+    "build": "pnpm run excerpts && ng build",
+    "dev": "pnpm run excerpts && ng serve",
+    "typecheck": "pnpm run excerpts && ngc -p tsconfig.app.json --noEmit && ngc -p tsconfig.spec.json --noEmit",
+    "test": "pnpm run excerpts && ng test --watch=false",
+    "extract-i18n": "pnpm run excerpts && ng extract-i18n",
+    "check:i18n": "pnpm run excerpts && angular-i18n-tools . && node scripts/check-catalogs.mjs"
+  },
+  "dependencies": {
+    "@angular/common": "catalog:",
+    "@angular/compiler": "catalog:",
+    "@angular/core": "catalog:",
+    "@angular/forms": "catalog:",
+    "@angular/platform-browser": "catalog:",
+    "@showcase/contracts": "workspace:*",
+    "rxjs": "catalog:",
+    "tslib": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@angular-i18n-tools/core": "catalog:",
+    "@angular/build": "catalog:",
+    "@angular/cli": "catalog:",
+    "@angular/compiler-cli": "catalog:",
+    "@angular/localize": "catalog:",
+    "jsdom": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
