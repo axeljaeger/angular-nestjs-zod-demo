@@ -8,7 +8,7 @@ The planned demo has three stages: synchronous Angular Signal Forms validation, 
 - [Implementation assignment](docs/implementation-handover.md)
 - [Independent deployment assignment](deployment/HANDOVER.md)
 
-Implementation comes first. The baseline is local Node.js and pnpm, without Docker, databases or cloud accounts. Public free hosting is optional.
+Implementation comes first. The baseline is local Node.js and plain pnpm workspaces (no Nx or webpack), without Docker, databases or cloud accounts. Public free hosting is optional.
 
 Localization uses native Angular runtime JSON and appropriate tooling from [angular-i18n-tools](https://github.com/axeljaeger/angular-i18n-tools).
 
