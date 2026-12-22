@@ -1,0 +1,35 @@
+<header class="top">
+  <p class="brand">Angular + NestJS + Zod</p>
+  <nav class="locales" aria-label="Language" i18n-aria-label="@@nav.language">
+    @for (entry of locales; track entry.code) {
+      <a [href]="'?locale=' + entry.code" [attr.lang]="entry.code" [attr.aria-current]="entry.code === locale ? 'true' : null">{{ entry.name }}</a>
+    }
+  </nav>
+</header>
+
+<main>
+  <section class="intro">
+    <h1 i18n="@@intro.title">One schema decides in the browser and on the server</h1>
+    <p i18n="@@intro.text">This form is checked three times with the same Zod schema. Turn the first two checks off and send invalid data: the server gives the same answer, in your language.</p>
+  </section>
+
+  <section aria-labelledby="try-title">
+    <h2 id="try-title" i18n="@@section.try">Try it</h2>
+    <app-stages />
+    <div class="workbench">
+      <app-registration-form class="panel" />
+      <app-inspector class="panel inspector" />
+    </div>
+  </section>
+
+  <section aria-labelledby="understand-title">
+    <h2 id="understand-title" i18n="@@section.understand">Understand it</h2>
+    <p class="hint" i18n="@@section.understandHint">Copied from the source of this app at build time.</p>
+    <app-understand />
+  </section>
+
+  <section aria-labelledby="migration-title">
+    <h2 id="migration-title" i18n="@@section.migration">Evaluate the migration</h2>
+    <app-migration />
+  </section>
+</main>

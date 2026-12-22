@@ -1,0 +1,9 @@
+<div class="topics" role="group" aria-labelledby="understand-title">
+  @for (topic of topics; track topic.label) {
+    <button type="button" class="chip" [attr.aria-pressed]="topic === selected()" (click)="selected.set(topic)">{{ topic.label }}</button>
+  }
+</div>
+<p>{{ selected().text }}</p>
+@for (excerpt of selected().excerpts; track excerpt.file) {
+  <app-code-block [caption]="excerpt.file" [code]="excerpt.code" />
+}

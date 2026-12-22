@@ -1,0 +1,57 @@
+<section aria-labelledby="errors-title">
+  <h3 id="errors-title" i18n="@@inspector.errors.title">Current errors</h3>
+  @if (errors().length === 0) {
+    <p class="hint" i18n="@@inspector.errors.empty">None. Load an example or change a field.</p>
+  } @else {
+    <ul class="errors" data-testid="errors">
+      @for (entry of errors(); track $index) {
+        <li>
+          <p class="error-head">
+            <span class="tag" i18n="@@inspector.errors.stage">Stage {{ stageNumber(entry.stage) }}</span>
+            <code>{{ entry.error.path.join('.') }}</code>
+            <code>{{ entry.error.code }}</code>
+            <code>{{ entry.error.params | json }}</code>
+          </p>
+          <p><code class="quiet">{{ translationIdOf(entry.error) }}</code> {{ entry.message }}</p>
+        </li>
+      }
+    </ul>
+  }
+</section>
+
+<section aria-labelledby="network-title">
+  <h3 id="network-title" i18n="@@inspector.network.title">Requests</h3>
+  @if (traces().length === 0) {
+    <p class="hint" i18n="@@inspector.network.empty">None yet. Stage 1 never sends one.</p>
+  } @else {
+    <ul class="traces" data-testid="traces">
+      @for (trace of traces(); track trace.id) {
+        <li>
+          <details>
+            <summary>
+              <code>{{ trace.method }} {{ trace.url }}</code>
+              <span class="tag" [attr.data-state]="trace.state">
+                @switch (trace.state) {
+                  @case ('pending') { <ng-container i18n="@@trace.pending">running</ng-container> }
+                  @case ('cancelled') { <ng-container i18n="@@trace.cancelled">cancelled</ng-container> }
+                  @case ('unreachable') { <ng-container i18n="@@trace.unreachable">no response</ng-container> }
+                  @case ('answered') { {{ trace.status }} }
+                }
+              </span>
+              @if (trace.durationMs !== undefined) {
+                <span class="quiet">{{ trace.durationMs | number: '1.0-1' }} ms</span>
+              }
+            </summary>
+            <h4 i18n="@@trace.request">Request body</h4>
+            <pre>{{ trace.request | json }}</pre>
+            @if (trace.response !== undefined) {
+              <h4 i18n="@@trace.response">Response body</h4>
+              <pre>{{ trace.response | json }}</pre>
+            }
+          </details>
+        </li>
+      }
+    </ul>
+    <p class="hint" i18n="@@inspector.network.redacted">Passwords are removed before a request is shown here.</p>
+  }
+</section>

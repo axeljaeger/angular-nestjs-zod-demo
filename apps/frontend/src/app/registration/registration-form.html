@@ -1,0 +1,74 @@
+<div class="presets" role="group" aria-labelledby="presets-label">
+  <span id="presets-label" i18n="@@form.presets">Load an example</span>
+  @for (preset of presets; track preset.name) {
+    <button type="button" class="chip" [attr.data-preset]="preset.name" (click)="demo.applyPreset(preset.name)">
+      {{ preset.label }}
+    </button>
+  }
+</div>
+
+<form novalidate autocomplete="off" (submit)="submit($event)">
+  <div class="field">
+    <label for="name" i18n="@@form.name">Name</label>
+    <input id="name" type="text" aria-describedby="name-errors" [formField]="form.name" [attr.aria-invalid]="form.name().invalid()" />
+    <app-field-errors errorId="name-errors" [field]="form.name" />
+  </div>
+
+  <div class="field">
+    <label for="email" i18n="@@form.email">Email</label>
+    <input id="email" type="email" aria-describedby="email-errors" [formField]="form.email" [attr.aria-invalid]="form.email().invalid()" />
+    @if (form.email().pending()) {
+      <p class="hint" role="status" i18n="@@form.emailPending">Checking whether this address is free…</p>
+    }
+    @if (demo.asyncStatus() === 'unavailable') {
+      <p class="hint" role="status" data-testid="async-unavailable" i18n="@@form.emailUnavailable">Could not check this address right now. The server checks it again when you register.</p>
+    }
+    <app-field-errors errorId="email-errors" [field]="form.email" />
+  </div>
+
+  <div class="field">
+    <label for="password" i18n="@@form.password">Password</label>
+    <input id="password" type="password" autocomplete="off" aria-describedby="password-errors" [formField]="form.password" [attr.aria-invalid]="form.password().invalid()" />
+    <app-field-errors errorId="password-errors" [field]="form.password" />
+  </div>
+
+  <div class="field">
+    <label for="confirmPassword" i18n="@@form.confirmPassword">Repeat password</label>
+    <input id="confirmPassword" type="password" autocomplete="off" aria-describedby="confirmPassword-errors" [formField]="form.confirmPassword" [attr.aria-invalid]="form.confirmPassword().invalid()" />
+    <app-field-errors errorId="confirmPassword-errors" [field]="form.confirmPassword" />
+  </div>
+
+  <div class="field field-short">
+    <label for="age" i18n="@@form.age">Age</label>
+    <input id="age" type="number" step="any" aria-describedby="age-errors" [formField]="form.age" [attr.aria-invalid]="form.age().invalid()" />
+    <app-field-errors errorId="age-errors" [field]="form.age" />
+  </div>
+
+  <div class="field">
+    <label class="check">
+      <input id="acceptTerms" type="checkbox" aria-describedby="acceptTerms-errors" [formField]="form.acceptTerms" [attr.aria-invalid]="form.acceptTerms().invalid()" />
+      <span i18n="@@form.acceptTerms">I accept the terms of this demo</span>
+    </label>
+    <app-field-errors errorId="acceptTerms-errors" [field]="form.acceptTerms" />
+  </div>
+
+  <div class="actions">
+    <button type="submit" class="primary" [disabled]="form().submitting()" i18n="@@form.submit">Register</button>
+    <button type="button" (click)="demo.reset()" i18n="@@form.reset">Clear form</button>
+  </div>
+
+  <div class="outcome" role="status" data-testid="outcome">
+    @switch (demo.submitStatus()) {
+      @case ('passed') {
+        <p class="good" i18n="@@outcome.passed">The server accepted this registration. Nothing was stored.</p>
+      }
+      @case ('failed') {
+        <p class="bad" i18n="@@outcome.failed">The server rejected this registration. The fields above show why.</p>
+      }
+      @case ('unavailable') {
+        <p class="warn" i18n="@@outcome.unavailable">The server could not be reached, so your input was not judged. Try again in a moment.</p>
+      }
+    }
+  </div>
+  <p class="hint" i18n="@@form.disclaimer">This is a demo. Do not enter a password you use anywhere.</p>
+</form>

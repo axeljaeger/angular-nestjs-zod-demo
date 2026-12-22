@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.angular/
+.tmp/
+test-results/
+playwright-report/
+apps/frontend/src/generated/
+*.tsbuildinfo
+.DS_Store
