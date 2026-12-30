@@ -158,19 +158,26 @@ test('marks invalid fields through the status classes of Signal Forms', async ({
 });
 
 test('sends the same data again after a rejection, by click and by Enter', async ({ page }) => {
-  const calls = recordApiCalls(page);
-  const sent = () => calls.filter((call) => call.url().endsWith('/api/registration')).length;
+  // Enter does nothing while a submission is under way, so wait for each answer.
+  const answered = page
+    .getByTestId('traces')
+    .locator('li', { hasText: '/api/registration' })
+    .locator('[data-state="answered"]');
+  const button = page.getByRole('button', { name: 'Register', exact: true });
+  const expectRejections = async (count: number) => {
+    await expect(answered).toHaveCount(count);
+    await expect(button).toBeEnabled();
+    await expect(errorsOf(page, 'email')).toHaveText(TEXTS.en.taken);
+  };
+
   await page.goto('/');
   await preset(page, 'bypassAsync');
-  const button = page.getByRole('button', { name: 'Register', exact: true });
   await button.click();
-  await expect(errorsOf(page, 'email')).toHaveText(TEXTS.en.taken);
+  await expectRejections(1);
   await button.click();
-  await expect.poll(sent).toBe(2);
-  await expect(errorsOf(page, 'email')).toHaveText(TEXTS.en.taken);
+  await expectRejections(2);
   await page.locator('#email').press('Enter');
-  await expect.poll(sent).toBe(3);
-  await expect(errorsOf(page, 'email')).toHaveText(TEXTS.en.taken);
+  await expectRejections(3);
 });
 
 test('I: a network failure is not presented as invalid input', async ({ page }) => {
