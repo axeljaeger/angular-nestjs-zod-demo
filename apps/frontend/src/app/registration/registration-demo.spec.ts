@@ -1,6 +1,7 @@
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { submit } from '@angular/forms/signals';
 import { CONSTRAINTS } from '@showcase/contracts';
 import { TraceStore, traceInterceptor } from '../inspector/trace';
 import { installLocalizedZodMessages } from '../validation/localized-zod-messages';
@@ -30,6 +31,11 @@ describe('RegistrationDemo', () => {
     TestBed.tick();
     await vi.advanceTimersByTimeAsync(ms);
     TestBed.tick();
+  };
+  // What the submit button and [formRoot] do. The browser tests use the real ones.
+  const submitForm = () => {
+    demo.clearVerdict();
+    return submit(demo.form);
   };
   const codes = () => demo.errors().map(({ stage, error }) => `${stage}:${error.code}`);
   const answerEmailCheck = async (body: object) => {
@@ -104,7 +110,7 @@ describe('RegistrationDemo', () => {
 
   it('does not submit while stage 1 fails', async () => {
     demo.applyPreset('mismatch');
-    expect(await demo.submit()).toBe(false);
+    expect(await submitForm()).toBe(false);
     http.expectNone(REGISTRATION_URL);
     expect(demo.submitStatus()).toBe('notExecuted');
   });
@@ -113,7 +119,7 @@ describe('RegistrationDemo', () => {
     demo.applyPreset('bypassBoth');
     expect(codes()).toEqual([]);
 
-    const submitted = demo.submit();
+    const submitted = submitForm();
     const request = http.expectOne(REGISTRATION_URL);
     expect(request.request.body).toEqual(demo.model());
     expect(demo.submitStatus()).toBe('pending');
@@ -135,7 +141,7 @@ describe('RegistrationDemo', () => {
   it('drops server errors on any edit and allows sending the same data again', async () => {
     demo.applyPreset('bypassBoth');
     const reject = async () => {
-      const submitted = demo.submit();
+      const submitted = submitForm();
       http.expectOne(REGISTRATION_URL).flush(
         {
           code: 'VALIDATION_FAILED',
@@ -156,7 +162,7 @@ describe('RegistrationDemo', () => {
 
   it('ignores a server verdict for data that has changed meanwhile', async () => {
     demo.applyPreset('bypassBoth');
-    const submitted = demo.submit();
+    const submitted = submitForm();
     demo.model.update((model) => ({ ...model, name: 'Changed' }));
     http
       .expectOne(REGISTRATION_URL)
@@ -168,7 +174,7 @@ describe('RegistrationDemo', () => {
 
   it('separates server failures from rejected input', async () => {
     demo.applyPreset('bypassBoth');
-    const submitted = demo.submit();
+    const submitted = submitForm();
     http.expectOne(REGISTRATION_URL).flush('boom', { status: 500, statusText: 'Server Error' });
     await submitted;
     expect(demo.submitStatus()).toBe('unavailable');
@@ -177,7 +183,7 @@ describe('RegistrationDemo', () => {
 
   it('never keeps passwords in the trace', async () => {
     demo.applyPreset('bypassBoth');
-    void demo.submit();
+    void submitForm();
     http.expectOne(REGISTRATION_URL);
     expect(TestBed.inject(TraceStore).traces()[0]!.request).toMatchObject({
       name: 'Al',

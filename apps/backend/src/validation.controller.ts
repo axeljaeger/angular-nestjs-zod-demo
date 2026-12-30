@@ -5,7 +5,6 @@ import {
   type EmailAvailabilityResponse,
 } from '@showcase/contracts';
 import { EmailAvailabilityService } from './email-availability.service.js';
-import { ZodValidationPipe } from './zod-validation.pipe.js';
 
 @Controller('validation')
 export class ValidationController {
@@ -15,7 +14,7 @@ export class ValidationController {
   @Post('email')
   @HttpCode(200)
   checkEmail(
-    @Body(new ZodValidationPipe(EmailAvailabilitySchema)) { email }: EmailAvailability,
+    @Body({ schema: EmailAvailabilitySchema }) { email }: EmailAvailability,
   ): EmailAvailabilityResponse {
     const errors = this.emails.check(email);
     return { available: errors.length === 0, errors };

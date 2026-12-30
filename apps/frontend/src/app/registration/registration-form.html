@@ -7,7 +7,7 @@
   }
 </div>
 
-<form novalidate autocomplete="off" (submit)="submit($event)">
+<form [formRoot]="form" autocomplete="off">
   <div class="field">
     <label for="name" i18n="@@form.name">Name</label>
     <input id="name" type="text" aria-describedby="name-errors" [formField]="form.name" [attr.aria-invalid]="form.name().invalid()" />
@@ -53,7 +53,8 @@
   </div>
 
   <div class="actions">
-    <button type="submit" class="primary" [disabled]="form().submitting()" i18n="@@form.submit">Register</button>
+    <!-- click fires before submit, also when Enter submits the form. -->
+    <button type="submit" class="primary" (click)="demo.clearVerdict()" [disabled]="form().submitting()" i18n="@@form.submit">Register</button>
     <button type="button" (click)="demo.reset()" i18n="@@form.reset">Clear form</button>
   </div>
 
