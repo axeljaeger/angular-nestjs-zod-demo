@@ -32,6 +32,7 @@ Backend and frontend steps are independent. An existing Reactive Form can call `
 - **Optional and nullable.** `optional()` allows a missing key, `nullable()` allows `null`. DTOs often mixed the two under `@IsOptional()`, which allows both. `nullish()` matches that.
 - **Coercion, defaults and transforms.** Input and output types then differ. The form model has the input type. The controller receives the output type. Parsing never changes the form model.
 - **Number fields.** An empty number input is `null` in the form model. The schema rejects it, so `null` appears only in the form type.
+- **Status classes.** Signal Forms does not set `ng-invalid` and the other `ng-*` classes by default. Add `provideSignalFormsConfig({ classes: NG_STATUS_CLASSES })` once, and existing error styles that select these classes on form fields keep working. `NG_STATUS_CLASSES` comes from `@angular/forms/signals/compat`.
 - **Cross-field rules.** Use `refine` with `path`, and `when` if the rule should run while other fields are still invalid.
 - **Server-only rules.** Uniqueness, permissions and anything that needs data stay in services, but use the same error format.
 - **OpenAPI.** `@nestjs/swagger` reads DTO decorators. Zod can produce JSON Schema with `z.toJSONSchema`. Plan this before you delete the DTOs.

@@ -2,7 +2,7 @@
 
 Takes 5 to 10 minutes. Run `pnpm build && pnpm start` and open http://localhost:3000.
 
-1. **Immediate check.** Load "Short password". The message appears at once. Under Requests there is no new entry: stage 1 needs no server.
+1. **Immediate check.** Load "Short password". The message appears at once. Under Requests there is no new entry: stage 1 needs no server. The field also turns red without any class binding in the template: open "Error styles" under "Understand it".
 2. **Check while typing.** Load "Email taken". Stage 2 switches to "Checking", then the server rejects the address. Open the request to see the answer.
 3. **Cross-field rule.** Load "Passwords differ". The error is on the second password field.
 4. **The server decides.** Load "Invalid, stages 1 and 2 off" and press Register. Open the request: the invalid data was really sent. The server returns 400, and every field shows its message.

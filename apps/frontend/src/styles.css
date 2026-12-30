@@ -271,7 +271,8 @@ button[aria-pressed='true'] {
   color: var(--on-accent);
 }
 
-button.primary:hover:not(:disabled) {
+button.primary:hover:not(:disabled),
+button[aria-pressed='true']:hover {
   background: color-mix(in srgb, var(--accent) 85%, var(--ink));
 }
 
@@ -313,16 +314,19 @@ form {
   max-width: 8rem;
 }
 
-.field:has(.field-errors p) input:not([type='checkbox']) {
-  border-color: var(--bad);
-}
-
 input[type='checkbox'] {
   width: 1.125rem;
   height: 1.125rem;
   margin: 0;
   accent-color: var(--accent);
 }
+
+/* #region status-styles */
+.field input.ng-invalid:is(.ng-touched, .ng-dirty) {
+  border-color: var(--bad);
+  box-shadow: 0 0 0 1px var(--bad);
+}
+/* #endregion status-styles */
 
 .field-errors,
 .bad {

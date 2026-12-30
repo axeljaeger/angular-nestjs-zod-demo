@@ -79,6 +79,8 @@ Other failures only carry a code: `MALFORMED_REQUEST` (400), `PAYLOAD_TOO_LARGE`
 
 **Server errors are kept beside the form.** Angular can store errors returned by a submit action, but it clears them only when that one field changes. A password mismatch shown on the second field would survive a correction of the first, and would block sending the same data again. The demo feeds server errors in through `validateTree` and drops them on any edit.
 
+**Error styles come from Signal Forms.** Unlike Reactive Forms, Signal Forms sets no status classes by default. `provideSignalFormsConfig({ classes: NG_STATUS_CLASSES })` in `bootstrap.ts` turns on `ng-invalid`, `ng-touched`, `ng-dirty` and the others for every `[formField]`. One rule in `styles.css` uses them, so no template binds an error class. It waits for `ng-touched` or `ng-dirty`, as the messages do, so an untouched empty form is not red. For other names, for example those of a CSS framework, pass your own map: `classes: { 'is-invalid': ({ state }) => state().invalid() && state().touched() }`.
+
 **A failed availability check does not block the form.** It says nothing about the input. The form shows a notice, and stage 3 decides.
 
 **Refinements use `when`.** By default Zod skips cross-field rules once any field has the wrong type. An empty age would then hide a password mismatch.

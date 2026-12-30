@@ -8,6 +8,8 @@ const output = new URL('../src/generated/excerpts.json', import.meta.url);
 const EXCERPTS = {
   schema: ['libs/contracts/src/schemas.ts', 'shared-schema'],
   form: ['apps/frontend/src/app/registration/registration-demo.ts', 'signal-form'],
+  statusClasses: ['apps/frontend/src/bootstrap.ts', 'status-classes'],
+  statusStyles: ['apps/frontend/src/styles.css', 'status-styles'],
   zodConfig: ['apps/frontend/src/app/validation/localized-zod-messages.ts', 'zod-config'],
   formatter: ['apps/frontend/src/app/validation/format-validation-error.ts', 'formatter'],
   pipe: ['apps/backend/src/zod-validation.pipe.ts', 'zod-pipe'],
@@ -18,7 +20,11 @@ const excerpts = {};
 for (const [name, [file, region]] of Object.entries(EXCERPTS)) {
   const source = await readFile(new URL(file, root), 'utf8');
   const match = source.match(
-    new RegExp(`^[ \\t]*// #region ${region}\\n(.*?)^[ \\t]*// #endregion ${region}$`, 'ms'),
+    // Markers are `//` comments in TypeScript and block comments in CSS.
+    new RegExp(
+      `^[ \\t]*(?://|/\\*) #region ${region}(?: \\*/)?\\n(.*?)^[ \\t]*(?://|/\\*) #endregion ${region}(?: \\*/)?$`,
+      'ms',
+    ),
   );
   if (!match) throw new Error(`Region "${region}" not found in ${file}`);
   excerpts[name] = { file, code: dedent(match[1]) };
