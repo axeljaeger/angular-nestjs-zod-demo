@@ -6,7 +6,6 @@ import {
   type ValidationFailed,
 } from '@showcase/contracts';
 import { EmailAvailabilityService } from './email-availability.service.js';
-import { ZodValidationPipe } from './zod-validation.pipe.js';
 
 // #region registration-controller
 @Controller('registration')
@@ -15,9 +14,7 @@ export class RegistrationController {
 
   @Post()
   @HttpCode(200)
-  register(
-    @Body(new ZodValidationPipe(RegistrationSchema)) registration: Registration,
-  ): RegistrationResponse {
+  register(@Body({ schema: RegistrationSchema }) registration: Registration): RegistrationResponse {
     // Repeated on purpose: the earlier check is advice, this one is the rule.
     const errors = this.emails.check(registration.email);
     if (errors.length > 0) {

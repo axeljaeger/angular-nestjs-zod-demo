@@ -12,7 +12,7 @@ const EXCERPTS = {
   statusStyles: ['apps/frontend/src/styles.css', 'status-styles'],
   zodConfig: ['apps/frontend/src/app/validation/localized-zod-messages.ts', 'zod-config'],
   formatter: ['apps/frontend/src/app/validation/format-validation-error.ts', 'formatter'],
-  pipe: ['apps/backend/src/zod-validation.pipe.ts', 'zod-pipe'],
+  pipe: ['apps/backend/src/contract-validation.pipe.ts', 'validation-pipe'],
   controller: ['apps/backend/src/registration.controller.ts', 'registration-controller'],
 };
 

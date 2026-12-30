@@ -4,7 +4,7 @@
     <p i18n="@@stage.sync.text">Angular Signal Forms runs the shared schema on every edit. No request.</p>
     <p class="status">{{ label(demo.syncStatus()) }}</p>
     <label class="switch">
-      <input type="checkbox" role="switch" [checked]="demo.syncEnabled()" (change)="demo.syncEnabled.set($any($event.target).checked)" />
+      <input type="checkbox" role="switch" [formField]="demo.stages.sync" />
       <span i18n="@@stage.sync.toggle">Run stage 1</span>
     </label>
   </li>
@@ -13,7 +13,7 @@
     <p i18n="@@stage.async.text">validateHttp asks NestJS whether the email address is free.</p>
     <p class="status">{{ label(demo.asyncStatus()) }}</p>
     <label class="switch">
-      <input type="checkbox" role="switch" [checked]="demo.asyncEnabled()" (change)="demo.asyncEnabled.set($any($event.target).checked)" />
+      <input type="checkbox" role="switch" [formField]="demo.stages.async" />
       <span i18n="@@stage.async.toggle">Run stage 2</span>
     </label>
   </li>

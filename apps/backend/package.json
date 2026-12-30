@@ -21,6 +21,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
+    "@standard-schema/spec": "catalog:",
     "@types/node": "catalog:",
     "typescript": "catalog:"
   }

@@ -2,7 +2,6 @@ import { HttpClient } from '@angular/common/http';
 import { Service, computed, inject, linkedSignal, signal } from '@angular/core';
 import {
   form,
-  submit,
   validateHttp,
   validateStandardSchema,
   validateTree,
@@ -98,8 +97,8 @@ export class RegistrationDemo {
   private readonly http = inject(HttpClient);
   private readonly traceStore = inject(TraceStore);
 
-  readonly syncEnabled = signal(true);
-  readonly asyncEnabled = signal(true);
+  /** The switches of stages 1 and 2. */
+  readonly stages = form(signal({ sync: true, async: true }));
   readonly model = signal<RegistrationModel>(VALID);
 
   /*
@@ -122,11 +121,11 @@ export class RegistrationDemo {
     this.model,
     (path) => {
       // Stage 1: the shared schema, unchanged, through Standard Schema.
-      validateStandardSchema(path, () => (this.syncEnabled() ? RegistrationSchema : undefined));
+      validateStandardSchema(path, () => (this.stages.sync().value() ? RegistrationSchema : undefined));
 
       // Stage 2: runs once stage 1 has no complaint about this field.
       validateHttp(path.email, {
-        when: ({ value }) => this.asyncEnabled() && value() !== '',
+        when: ({ value }) => this.stages.async().value() && value() !== '',
         request: ({ value }) => ({ url: '/api/validation/email', method: 'POST', body: { email: value() } }),
         debounce: 300,
         options: { parse: EmailAvailabilityResponseSchema.parse },
@@ -164,13 +163,13 @@ export class RegistrationDemo {
   );
 
   readonly syncStatus = computed<StageStatus>(() => {
-    if (!this.syncEnabled()) return 'bypassed';
+    if (!this.stages.sync().value()) return 'bypassed';
     return this.hasErrors('sync') ? 'failed' : 'passed';
   });
 
   readonly asyncStatus = computed<StageStatus>(() => {
     const email = this.form.email();
-    if (!this.asyncEnabled()) return 'bypassed';
+    if (!this.stages.async().value()) return 'bypassed';
     if (email.pending()) return 'pending';
     if (this.hasErrors('async')) return 'failed';
     if (email.value() === '' || email.invalid()) return 'notExecuted';
@@ -184,29 +183,25 @@ export class RegistrationDemo {
 
   readonly submitStatus = this.submitOutcome.asReadonly();
 
-  /** `submit` marks fields as touched and, by default, stops on known errors. */
-  submit(): Promise<boolean> {
+  /** Known errors stop a submission, so the last verdict has to go first. */
+  clearVerdict(): void {
     this.serverErrors.set([]);
     this.submitOutcome.set('notExecuted');
-    return submit(this.form);
   }
 
   bypassBoth(): void {
-    this.syncEnabled.set(false);
-    this.asyncEnabled.set(false);
+    this.stages().value.set({ sync: false, async: false });
   }
 
   applyPreset(name: PresetName): void {
     const preset: Preset = PRESETS[name];
-    this.syncEnabled.set(preset.sync);
-    this.asyncEnabled.set(preset.async);
+    this.stages().value.set({ sync: preset.sync, async: preset.async });
     this.form().reset({ ...preset.model });
     this.form().markAsTouched();
   }
 
   reset(): void {
-    this.syncEnabled.set(true);
-    this.asyncEnabled.set(true);
+    this.stages().value.set({ sync: true, async: true });
     this.form().reset({ ...EMPTY });
     this.traceStore.clear();
   }

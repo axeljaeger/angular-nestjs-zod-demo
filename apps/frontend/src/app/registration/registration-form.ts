@@ -1,11 +1,11 @@
 import { Component, inject } from '@angular/core';
-import { FormField } from '@angular/forms/signals';
+import { FormField, FormRoot } from '@angular/forms/signals';
 import { FieldErrors } from './field-errors';
 import { RegistrationDemo, type PresetName } from './registration-demo';
 
 @Component({
   selector: 'app-registration-form',
-  imports: [FormField, FieldErrors],
+  imports: [FormField, FormRoot, FieldErrors],
   templateUrl: './registration-form.html',
 })
 export class RegistrationForm {
@@ -20,9 +20,4 @@ export class RegistrationForm {
     { name: 'bypassAsync', label: $localize`:@@preset.bypassAsync:Email taken, stage 2 off` },
     { name: 'bypassBoth', label: $localize`:@@preset.bypassBoth:Invalid, stages 1 and 2 off` },
   ];
-
-  protected submit(event: Event): void {
-    event.preventDefault();
-    void this.demo.submit();
-  }
 }

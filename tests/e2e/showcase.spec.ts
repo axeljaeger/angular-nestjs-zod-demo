@@ -157,6 +157,29 @@ test('marks invalid fields through the status classes of Signal Forms', async ({
   await expect(page.locator('#email')).toHaveClass(/ng-invalid/);
 });
 
+test('sends the same data again after a rejection, by click and by Enter', async ({ page }) => {
+  // Enter does nothing while a submission is under way, so wait for each answer.
+  const answered = page
+    .getByTestId('traces')
+    .locator('li', { hasText: '/api/registration' })
+    .locator('[data-state="answered"]');
+  const button = page.getByRole('button', { name: 'Register', exact: true });
+  const expectRejections = async (count: number) => {
+    await expect(answered).toHaveCount(count);
+    await expect(button).toBeEnabled();
+    await expect(errorsOf(page, 'email')).toHaveText(TEXTS.en.taken);
+  };
+
+  await page.goto('/');
+  await preset(page, 'bypassAsync');
+  await button.click();
+  await expectRejections(1);
+  await button.click();
+  await expectRejections(2);
+  await page.locator('#email').press('Enter');
+  await expectRejections(3);
+});
+
 test('I: a network failure is not presented as invalid input', async ({ page }) => {
   await page.route('**/api/**', (route) => route.abort());
   await page.goto('/');

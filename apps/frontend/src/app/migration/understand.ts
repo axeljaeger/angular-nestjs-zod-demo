@@ -26,8 +26,8 @@ export class Understand {
     },
     {
       label: $localize`:@@code.nest.label:NestJS endpoint`,
-      text: $localize`:@@code.nest.text:One generic pipe serves every endpoint. The controller receives parsed, typed data.`,
-      excerpts: [EXCERPTS.pipe, EXCERPTS.controller],
+      text: $localize`:@@code.nest.text:NestJS validates every parameter that declares a schema. A small subclass of its pipe puts the errors into the shared format. The controller receives parsed, typed data.`,
+      excerpts: [EXCERPTS.controller, EXCERPTS.pipe],
     },
     {
       label: $localize`:@@code.messages.label:Messages`,

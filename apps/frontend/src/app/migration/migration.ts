@@ -33,9 +33,7 @@ form(model, (path) => validateStandardSchema(path, RegistrationSchema));
 
 // NestJS
 @Post()
-register(
-  @Body(new ZodValidationPipe(RegistrationSchema)) body: Registration,
-) {}`;
+register(@Body({ schema: RegistrationSchema }) body: Registration) {}`;
 
 @Component({
   selector: 'app-migration',
