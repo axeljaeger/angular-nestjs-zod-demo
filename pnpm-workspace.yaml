@@ -5,7 +5,7 @@ packages:
 # One version per dependency. Zod in particular must resolve to a single
 # instance in the browser, because z.config() is per instance.
 catalog:
-  '@angular-i18n-tools/core': 0.0.3
+  '@angular-i18n-tools/core': 0.0.4
   '@angular/build': 22.3.2
   '@angular/cli': 22.3.2
   '@angular/common': 22.3.4
@@ -15,9 +15,9 @@ catalog:
   '@angular/forms': 22.3.4
   '@angular/localize': 22.3.4
   '@angular/platform-browser': 22.3.4
-  '@nestjs/common': 12.7.4
-  '@nestjs/core': 12.7.4
-  '@nestjs/platform-express': 12.7.4
+  '@nestjs/common': 12.7.6
+  '@nestjs/core': 12.7.6
+  '@nestjs/platform-express': 12.7.6
   '@playwright/test': 1.66.1
   '@standard-schema/spec': 1.1.0
   '@types/node': ^24.0.0
