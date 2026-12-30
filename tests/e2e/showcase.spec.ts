@@ -133,6 +133,30 @@ test('G: the locale switch translates the same build', async ({ page }) => {
   await expect(errorsOf(page, 'password')).toHaveText(TEXTS.de.minLength);
 });
 
+test('marks invalid fields through the status classes of Signal Forms', async ({ page }) => {
+  await page.goto('/');
+  const password = page.locator('#password');
+  const borderColor = () => password.evaluate((input) => getComputedStyle(input).borderColor);
+  const neutral = await borderColor();
+
+  // Invalid, but untouched: an empty form does not start out red.
+  await page.getByRole('button', { name: 'Clear form' }).click();
+  await expect(password).toHaveClass(/ng-invalid/);
+  expect(await borderColor()).toBe(neutral);
+
+  await password.fill('short');
+  await expect(password).toHaveClass(/ng-dirty/);
+  expect(await borderColor()).not.toBe(neutral);
+
+  await password.fill('only-for-this-demo');
+  await expect(password).toHaveClass(/ng-valid/);
+  expect(await borderColor()).toBe(neutral);
+
+  // Errors from the server count as well.
+  await preset(page, 'existingEmail');
+  await expect(page.locator('#email')).toHaveClass(/ng-invalid/);
+});
+
 test('I: a network failure is not presented as invalid input', async ({ page }) => {
   await page.route('**/api/**', (route) => route.abort());
   await page.goto('/');

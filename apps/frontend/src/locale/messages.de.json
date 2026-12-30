@@ -37,6 +37,8 @@
     "code.schema.text": "Regeln und Typen stammen aus einer Definition. Sie enthält keinen Text und kennt weder Angular noch NestJS.",
     "code.angular.label": "Angular-Formular",
     "code.angular.text": "Signal Forms nimmt das Schema unverändert an, weil Zod Standard Schema implementiert.",
+    "code.styles.label": "Fehler-Styles",
+    "code.styles.text": "Kein Feld braucht ein eigenes Class-Binding. Mit einem Provider setzt Signal Forms die bekannten ng-*-Klassen an jedem Feld, und eine CSS-Regel färbt ungültige Felder rot, egal welche Stufe den Fehler gefunden hat.",
     "code.nest.label": "NestJS-Endpunkt",
     "code.nest.text": "Eine generische Pipe bedient jeden Endpunkt. Der Controller erhält geparste, typisierte Daten.",
     "code.messages.label": "Meldungen",

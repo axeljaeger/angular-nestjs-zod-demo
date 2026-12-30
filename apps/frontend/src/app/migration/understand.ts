@@ -20,6 +20,11 @@ export class Understand {
       excerpts: [EXCERPTS.form],
     },
     {
+      label: $localize`:@@code.styles.label:Error styles`,
+      text: $localize`:@@code.styles.text:No field needs its own class binding. One provider lets Signal Forms set the familiar ng-* classes on every field, and one CSS rule turns invalid fields red, whichever stage found the error.`,
+      excerpts: [EXCERPTS.statusClasses, EXCERPTS.statusStyles],
+    },
+    {
       label: $localize`:@@code.nest.label:NestJS endpoint`,
       text: $localize`:@@code.nest.text:One generic pipe serves every endpoint. The controller receives parsed, typed data.`,
       excerpts: [EXCERPTS.pipe, EXCERPTS.controller],
